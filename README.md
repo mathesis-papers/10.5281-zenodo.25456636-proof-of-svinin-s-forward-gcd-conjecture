@@ -5,13 +5,15 @@
 We prove Svinin's conjecture (arXiv:2611.02309v1, Section 6, p. 10) that the gcd of the two terms at each forward index is a power of two with nondecreasing exponent. We determine exactly when the exponent increases and give sharp bounds for its deviation from n²/20. A three-step test explains why the determinant prime seven never divides either term.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25456637](https://doi.org/10.5281/zenodo.25456637)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25456636](https://doi.org/10.5281/zenodo.25456636)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [svinin-2026-forward-gcd](https://mathesis-omega-research.apps.chrono-ai.fun/papers/svinin-2026-forward-gcd?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Proof of Svinin's forward gcd conjecture. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/svinin-2026-forward-gcd?version=2
+Haobo Ma, Wenlin Zhang (2026). Proof of Svinin's forward gcd conjecture. Mathesis, version 2. https://doi.org/10.5281/zenodo.25456637
 
 ## Statement progress
 
