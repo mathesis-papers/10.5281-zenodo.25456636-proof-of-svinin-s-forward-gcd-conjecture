@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Proof of Svinin's forward gcd conjecture},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Two-adic valuations in a coupled recurrence; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Proof of Svinin's forward gcd conjecture}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Svinin's conjecture \cite[\S6, p.~10, arXiv:2611.02309v1]{svinin}
+that the gcd of the two terms at each forward index is a power of two
+with nondecreasing exponent.
+We determine exactly when the exponent increases and give sharp bounds
+for its deviation from $n^2/20$. A three-step test explains why the
+determinant prime seven never divides either term.
+
+\end{abstract}
+
+\section{The forward orbit}
+Svinin's example \cite[\S6, pp.~9--10]{svinin} has coefficient determinant
+$14$. Which of its prime factors can occur in a common divisor,
+and how fast does that divisor grow? We show that only $2$ occurs.
+The key to its exponent is a pair of congruences modulo eight that
+alternate every five steps.
+
+\begin{theorem}\label{thm:main}
+Consider the forward recurrence, for $n\geq 0$,
+\begin{equation}\label{eq:rec}
+\begin{aligned}
+x_n y_{n+3}&=4x_{n+1}y_{n+2}+2x_{n+2}y_{n+1},\\
+y_n x_{n+3}&=4y_{n+1}x_{n+2}+y_{n+2}x_{n+1},
+\end{aligned}
+\end{equation}
+with $(x_0,x_1,x_2)=(1,1,2)$ and $(y_0,y_1,y_2)=(1,1,3)$.
+It defines a unique positive integer orbit. For every $n\geq0$,
+$g_n=\gcd(x_n,y_n)=2^{e_n}$ with $e_n$ a nonnegative integer and
+$e_{n+1}\geq e_n$. More precisely,
+\[
+ -9\leq 20e_n-n^2\leq24,\qquad
+ e_{n+1}=e_n\ \Longleftrightarrow\
+ n\in\{0,1,2,4,7,9,12,14\}.
+\]
+The lower bound is attained exactly at $n\equiv3\pmod{10}$ and the upper
+bound exactly at $n\equiv4\pmod{10}$ with $n\ge14$.
+\end{theorem}
+
+Positive division gives existence and uniqueness over the positive
+rationals by induction. We prove the remaining assertions in
+\S\S2--3, writing $\nu_p$ for the $p$-adic valuation on nonzero rationals.
+
+\paragraph{The range of integrality.}
+Svinin deduces integrality in \S6 from Theorem~5.1. The forward
+conclusion also follows from the strong Laurent property for Somos-5
+\cite[Theorem~3.7]{swart}. Indeed, by \cite[Theorem~1.8, Lemma~2.1]{svinin}
+each component satisfies Somos-5 with outer and inner coefficients
+$14$ and $87$ and invariant $39/2$. Thus the extra generator in
+\cite{swart} is $87+14(39/2)=360$. The first five terms are integers
+and the first two are units, as required after shifting the origin to
+index~$1$. We give a direct proof below.
+
+The range matters. Theorem~5.1 of \cite[p.~8]{svinin} prints
+$x_n,y_n\in R^*$ for all $n\in\mathbb Z$. Here its inverted initial
+values are all $1$ and its extra generators are $312$ and $39$, so
+$R^*=\mathbb Z$. Positive division also extends the orbit backwards,
+but the second equation at $n=-1$ gives $2y_{-1}=5$.
+Thus this example rules out the displayed bilateral assertion.
+
+\section{Odd primes}
+For a prime $p$, call a rational number $p$-integral if its reduced
+denominator is prime to $p$. A unit has valuation zero.
+In Svinin's notation \cite[(1.1), (1.5)]{svinin}, put
+$v_n=x_ny_{n+1}/(y_nx_{n+1})$. For coefficients $(a,b,c,d)$ in
+place of $(4,2,1,4)$ in \eqref{eq:rec}, the two right sides are
+$aP+bQ$ and $cP+dQ$, where
+$P=x_{n+1}y_{n+2}$ and $Q=x_{n+2}y_{n+1}$.
+
+\begin{proposition}\label{prop:test}
+Suppose the coefficients and the six initial terms are positive
+rational $p$-units and $ad-bc\equiv0\pmod p$. In $\mathbb F_p$ put
+$\lambda=a/c$ and $\rho=-d/c$. Both components stay units forever
+if and only if the list
+\[
+             v_1,\quad \lambda/(v_0v_1),\quad v_0
+\]
+omits $\rho$. Otherwise its first occurrence, in position $i$ counting
+from one, gives the first nonunit index $i+2$, where both terms vanish
+modulo $p$.
+\end{proposition}
+
+\begin{proof}
+As long as the current three pairs are units, $P/Q=v_{n+1}$.
+The two right sides vanish together precisely when $v_{n+1}=\rho$
+in the field. Otherwise the new terms are units and
+\[
+ v_nv_{n+1}v_{n+2}
+ =\frac{x_ny_{n+3}}{y_nx_{n+3}}
+ =\frac{av_{n+1}+b}{cv_{n+1}+d}\equiv\lambda\pmod p.
+\]
+The middle ratio tested in successive windows therefore runs through
+the displayed list cyclically until a failure. This also proves the
+assertion if no failure occurs.
+\end{proof}
+
+At $p=7$ we have $\lambda=4$, $\rho=3$ and $(v_0,v_1)=(1,5)$
+in the field. The list is $(5,5,1)$, proving the unit assertion.
+
+\paragraph{The other odd primes.}
+A related argument of Hamad, Hone, van der Kamp and Quispel
+\cite[Proposition~4 and Remark~5]{qrt} uses a resultant for Laurent
+polynomials. Indeed $k_n=x_ny_{n+1}$ and $\ell_n=y_nx_{n+1}$
+satisfy their (12) by multiplication of \eqref{eq:rec} by $\ell_{n+1}$
+and $k_{n+1}$ respectively. Their $(a_1,a_2,a_3,a_5,a_6)=(1,4,0,4,2)$
+gives resultant $-28$ in (13), but their numerical condition requires
+$a_3\ne0$. We work directly with the two components.
+
+Fix $p\ne2,7$. On any $p$-integral prefix there are no simultaneous
+zeros modulo $p$ and no adjacent zeros in either sequence. This holds
+through index two, including $p=3$. For the induction step, simultaneous
+zeros at $n+3$ force $P=Q=0$ since the determinant is $14$.
+If $x_{n+1}=0$, then $y_{n+1}\ne0$ and $Q=0$ gives adjacent $x$-zeros.
+Otherwise $P=0$ gives $y_{n+2}=0$, so $x_{n+2}\ne0$ and $Q=0$
+gives adjacent $y$-zeros. Finally, $x_{n+2}=x_{n+3}=0$ forces
+$y_{n+2}x_{n+1}=0$ by the second equation, contradicting the
+induction hypothesis. The first equation similarly excludes
+$y_{n+2}=y_{n+3}=0$ since $2$ is a unit.
+
+\paragraph{Cancellation before division.}
+The pairs at indices $3,4,5$ are $(11,16),(164,194),(4210,6892)$
+by substitution. Assume the prefix through $k+5$ is $p$-integral.
+Write $X_i=x_{k+i}$ and $Y_i=y_{k+i}$. To obtain $Y_6$ we divide
+by $X_3$. If $h=\nu_p(X_3)>0$, work modulo $p^h$.
+The preceding paragraph makes $X_2,Y_3$ units. Three earlier equations give
+\[
+ Y_1X_4\equiv cY_3X_2,\qquad X_1Y_4\equiv aX_2Y_3,\qquad
+ dY_1X_2+cY_2X_1\equiv0 .
+\]
+Hence $Y_1,X_1,Y_2$ are units. Since
+$X_2Y_5\equiv bX_4Y_3$ and $Y_2X_5\equiv dY_3X_4$, we get
+\[
+ aX_4Y_5+bX_5Y_4\equiv
+ abX_4Y_3^2\left(\frac c{Y_1}+\frac{dX_2}{Y_2X_1}\right)
+ \equiv0\pmod{p^h}.
+\]
+This suffices for $p$-integrality of $Y_6$, automatic if $h=0$.
+Interchange $X,Y$ and $(a,b,c,d)$ with $(d,c,b,a)$ for $X_6$.
+Thus no odd prime occurs in a denominator or divides both components.
+
+\section{Two-adic valuations}
+Dividing the two equations in
+\eqref{eq:rec} by the adjacent products gives
+\begin{equation}\label{eq:ratio}
+\frac{x_n x_{n+3}}{x_{n+1}x_{n+2}}=v_n(4+v_{n+1}),\qquad
+v_{n+2}=\frac{4v_{n+1}+2}{v_n v_{n+1}(v_{n+1}+4)}.
+\end{equation}
+For the second identity, express $y_{n+3}/x_{n+3}$ using \eqref{eq:rec}
+and multiply by $x_{n+2}/y_{n+2}$.
+The initial pair is $(v_0,2v_1)=(1,3)$. In Appendix~\ref{sec:chart}
+we show that every five steps the residues of $(v_n,2v_{n+1})$
+alternate between $(1,3)$ and $(3,1)$ modulo eight. This gives the
+following repeating rows, indexed by $r=n\bmod 10$:
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+$r$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+\midrule
+$s_r=\nu_2(v_n)$ & 0 & $-1$ & 5 & $-5$ & 2 & 0 & $-1$ & 4 & $-4$ & 2\\
+$t_r=\nu_2(v_n(4+v_{n+1}))$ & $-1$ & 1 & 0 & $-1$ & 2 & $-1$ & 1 & 0 & $-1$ & 2\\
+$c_r$ & 0 & 0 & 1 & 0 & 2 & 1 & 2 & 3 & 3 & 5\\
+$d_r$ & 0 & 0 & 0 & 4 & 1 & 2 & 3 & 3 & 7 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $a_n=\nu_2(x_n)$ and $b_n=\nu_2(y_n)$. By \eqref{eq:ratio} and the
+definition of $v_n$,
+\begin{align*}
+a_{n+3}&=a_{n+2}+a_{n+1}-a_n+t_r,\\
+b_{n+1}-a_{n+1}&=b_n-a_n+s_r.
+\end{align*}
+The formulas for $n=10q+r$, $0\le r<10$, are
+\begin{equation}\label{eq:vals}
+a_n=5q^2+rq+c_r,\qquad b_n=5q^2+(r+2)q+d_r.
+\end{equation}
+To verify them, substitute the table into the two recurrences for each
+$r=0,\ldots,9$, carrying $r+j\geq10$ to $(q+1,r+j-10)$; the
+coefficients of each power of $q$ agree. These identities and the
+initial valuations $(a_0,a_1,a_2)=(0,0,1)$ and $b_0-a_0=0$ determine
+both sequences.
+
+Define $e_n=\min(a_n,b_n)$. After subtracting $5q^2+rq$ from $e_{10q+r}$, the remaining ten values are
+\[
+0,\ 0,\ \min(1,2q),\ 0,\ \min(2,1+2q),\ 1,\ 2,\ 3,\ 3,\ 5.
+\]
+For $q=0$ this gives $0,0,0,0,1,1,2,3,3,5$.
+For $q\ge1$ the successive differences $e_{n+1}-e_n$, including
+the step into the next block, are $q$ plus
+\[
+ 0,\ 1,\ -1,\ 2,\ -1,\ 1,\ 1,\ 0,\ 2,\ 0.
+\]
+Since $e_{10}=5$, this proves monotonicity and the stated equality set.
+For $q\ge1$ the values of $20e_n-n^2$ are
+\[
+ 0,\ -1,\ 16,\ -9,\ 24,\ -5,\ 4,\ 11,\ -4,\ 19.
+\]
+For $q=0$ replace the entries at $r=2,4$ by $-4,4$ respectively.
+This proves the sharp bounds. Both valuations in \eqref{eq:vals}
+are nonnegative, so the components are integers by \S2. With all
+odd common factors excluded, their gcd is exactly $2^{e_n}$,
+as claimed. This completes the proof of Theorem~1.
+
+\paragraph{Verification.}
+The Lean declaration \texttt{LaurentSystemGcdPowerOfTwo.result} in the
+\href{https://github.com/the-omega-institute/trureturing/blob/ae599f3bba04137557a6b70442ad98013174860d/D5/S1/Recurrence/Algebraic/LaurentSystemGcdPowerOfTwo.lean#L885}{pinned gcd proof}
+proves existence, integrality and the power-of-two and monotonicity
+assertions for every positive rational forward solution. The valuation
+formulas \eqref{eq:vals} occur in its auxiliary declaration
+\texttt{source\_values}. The five-step residue transition and its
+valuation table are proved by \texttt{chart\_transition} in the
+\href{https://github.com/the-omega-institute/trureturing/blob/ae599f3bba04137557a6b70442ad98013174860d/D5/S1/Recurrence/Algebraic/LaurentSystemResidueChart.lean#L311}{pinned residue proof}.
+The proof of
+Proposition~\ref{prop:test}, the backward example, forward uniqueness,
+the sharp bounds and the equality cases are written arguments.
+The accompanying arithmetic checks include the first three updates
+for every unit seed modulo seven and the integer orbit through index~100.
+
+\appendix
+\section{The five-step transition}\label{sec:chart}
+Start with $v_j=u$ and $2v_{j+1}=w$, where $u,w$ are positive rationals
+with odd numerator and denominator. All congruences of such rationals
+are taken by inverting the odd denominator modulo eight. Define
+\begin{align*}
+z&=w+1, & R&=uw(w+8),\\
+A&=R+16z, & B&=R+2z,\\
+C&=u(w+8)A+4zB, & D&=u(w+8)A+32zB,\\
+E&=uA(8wB+A)+32z^2 B(uw+2),\\
+F&=u(w+8)^2 A(uw+2)+4w B^2+32AB.
+\end{align*}
+Repeated substitution in the second equation of \eqref{eq:ratio},
+cancelling common factors, gives the identities (with $H=uwCF$ and $J=DE$)
+\begin{align*}
+v_{j+2}&=\frac{8z}{R}, &
+v_{j+3}&=\frac{u(w+8)A}{8zB}, &
+v_{j+4}&=\frac{4wBC}{AD},\\
+v_{j+5}&=\frac{J}{H}, &
+2v_{j+6}&=\frac{uAF(2J+H)}{BE(J+4H)}.
+\end{align*}
+Each identity can be checked by clearing denominators in its consecutive
+triple in \eqref{eq:ratio}; all the denominators are positive.
+The factors $R,A,B,C,D,E,F$ all have valuation zero by reduction modulo
+two. Thus no division by an even residue is needed in the last three
+columns below:
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$(u,w)\bmod8$ & $\nu_2(z)$ & $v_{j+4}/4\bmod8$ & $v_{j+5}\bmod8$ & $2v_{j+6}\bmod8$\\
+\midrule
+$(1,3)$ & 2 & 3 & 3 & 1\\
+$(3,1)$ & 1 & 5 & 1 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a row with $\nu_2(z)=k$, the valuations of $v_{j+i}$ for $i=0$ to $4$
+are $0,-1,3+k,-3-k,2$. The valuations of $4+v_{j+i}$ for $i=0$ to $5$
+are $0,-1,2,-3-k,2+k,0$: at $i=4$ use
+$4+v_{j+4}=4(1+v_{j+4}/4)$ and the indicated residue modulo eight;
+at the other positions the summands have distinct valuations.
+The last two columns give the next row, so the initial pair proves
+alternation by induction. Adding $\nu_2(v_n)$ and $\nu_2(4+v_{n+1})$
+gives the row for $t_r$.
+
+\begin{thebibliography}{9}
+\bibitem{svinin} A.~K. Svinin, \emph{On a certain system of discrete equations
+with the Laurent property}, arXiv:2611.02309v1 (2026).
+\url{https://arxiv.org/abs/2611.02309v1}.
+\bibitem{swart} C.~Swart and A.~Hone, \emph{Integrality and the Laurent
+phenomenon for Somos 4 sequences}, \S3, pp.~14--15 (2006).
+\url{https://arxiv.org/abs/math/0508094v4}.
+\bibitem{qrt} K.~Hamad, A.~N.~W.~Hone, P.~H.~van der Kamp and
+G.~R.~W.~Quispel, \emph{QRT maps and related Laurent systems},
+\S3.1 (2018). \url{https://arxiv.org/abs/1702.07047v3}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

@@ -1,0 +1,14 @@
+{
+  "doi": null,
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.25456636-proof-of-svinin-s-forward-gcd-conjecture/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.25456636-proof-of-svinin-s-forward-gcd-conjecture/zh/"
+  },
+  "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.25456636-proof-of-svinin-s-forward-gcd-conjecture",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/10.5281-zenodo.25456636-proof-of-svinin-s-forward-gcd-conjecture/",
+  "slides": [],
+  "version": 2,
+  "visualizations": [],
+  "work": "svinin-2026-forward-gcd"
+}
